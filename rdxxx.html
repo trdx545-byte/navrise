@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Om's | Study Resources</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      color: #333;
+      text-align: center;
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.45s ease-in-out;
+      padding-bottom: 40px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    .class-container, .box-container, .pyq-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 40px 20px;
+      gap: 18px;
+    }
+
+    .class-box, .resource-box, .pyq-box {
+      flex: 1 1 180px;
+      max-width: 240px;
+      min-width: 140px;
+      height: 120px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .class-box:hover, .resource-box:hover, .pyq-box:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+    }
+
+    .back-btn {
+      display: inline-block;
+      background-color: #0288d1;
+      color: white;
+      padding: 10px 24px;
+      border-radius: 28px;
+      text-decoration: none;
+      font-size: 1rem;
+      margin-top: 30px;
+      transition: background-color 0.2s ease;
+    }
+
+    .back-btn:hover { background-color: #01579b; }
+
+    footer {
+      margin-top: 28px;
+      padding: 10px;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .note {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* small screens */
+    @media (max-width: 420px) {
+      h1 { font-size: 1.6rem; }
+      .class-box, .resource-box, .pyq-box { height: 110px; }
+    }
+.author-card {
+  max-width: 100%;
+  padding: 0 16px;
+}
+
+.greeting {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #5C6AC4;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.author-info {
+  width: 100%;
+}
+
+.meta {
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.highlight {
+  font-size: 1rem;
+  margin: 20px 0;
+}
+
+.small-note {
+  font-size: 0.9rem;
+  margin: 15px 0;
+}
+
+.signature {
+  font-size: 1.1rem;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+@media (min-width: 420px) {
+  .greeting {
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .avatar {
+    margin-right: 20px;
+    margin-bottom: 0;
+  }
+  
+  .author-info {
+    width: auto;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- HOME -->
+  <div id="home" class="page active">
+    <header style="padding:34px 16px 8px;">
+      <h1>Welcome to Study Resources 📚</h1>
+      <p>Hi, I’m <strong>founder of Nav Rise </strong>. This site has notes and PYQs for Class 10 and study resources for other classes — made for quick access and revision.</p>
+    </header>
+
+    <section class="class-container">
+      <div class="class-box" onclick="showSoon('Class 7')">Class 7</div>
+      <div class="class-box" onclick="showSoon('Class 8')">Class 8</div>
+      <div class="class-box" onclick="showSoon('Class 9')">Class 9</div>
+      <div class="class-box" onclick="openPage('class10')">Class 10</div>
+<div class="class-box" onclick="openPage('author')">About Author</div>
+    </section>
+
+    <footer>© 2025 | MADE BY Founder of  Nav Rise | </footer>
+  </div>
+
+  <!-- CLASS 10 -->
+  <div id="class10" class="page">
+    <header style="padding:36px 16px 8px;">
+      <h1>Class 10 Resources 📘</h1>
+      <p>Here are the study resources for Class 10 — organized for easy access and quick revision.</p>
+    </header>
+
+    <section class="box-container">
+      <div class="resource-box" onclick="openPage('pyqs')">PYQs</div>
+      <div class="resource-box" onclick="openPage('pknotes')">P.K Rapid Revision Notes</div>
+<div class="pyq-box" onclick="window.open('https://drive.google.com/uc?export=view&id=1vagqrgHX5Wa0sDSAqSQ_a-hTxQXMVMrI','_blank')">Science activities by Shobhit Nirwan</div>
+    </section>
+
+    <a href="#" class="back-btn" onclick="openPage('home')">← Back to Home</a>
+    <footer>© 2025  | Nav Rise ⚡| Class 10 Resources</footer>
+  </div>
+
+  <!-- PYQS -->
+  <div id="pyqs" class="page">
+    <header style="padding:36px 16px 8px;">
+      <h1>Class 10 PYQs 📄</h1>
+      <p>Access Previous Year Question Papers and Sample papers for different subjects. Practice smartly!</p>
+    </header>
+
+    <section class="pyq-container">
+      <div class="pyq-box" onclick="openPage('science')">Science PYQs</div>
+      <div class="pyq-box" onclick="openPage('maths')">Maths PYQs</div>
+      <div class="pyq-box" onclick="openPage('sst')">Social Science PYQs</div>
+      <div class="pyq-box" onclick="openPage('English')">English PYQs</div>
+      <div class="pyq-box" onclick="openPage('odia')">Odia PYQs</div>
+    </section>
+
+    <a href="#" class="back-btn" onclick="openPage('class10')">← Back to Class 10</a>
+    <footer>© 2025  | Nav Rise ⚡| Class 10 PYQs</footer>
+  </div>
+
+  <!-- SCIENCE -->
+  <div id="science" class="page">
+    <header style="padding:36px 16px 8px;">
+      <h1>Science PYQs 🔬</h1>
+      <p>Here are the 6 Science PDFs for Class 10.</p>
+    </header>
+
+    <section class="pyq-container">
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1w8Vnsk33Jzhul8tILFStee33sKHm22Ic/view?usp=drivesdk','_blank')">Science PYQ 1</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1mBs496P3PZ9QLH3qyLlVQge06MmSK0hh/view?usp=drivesdk','_blank')">Science PYQ 2</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1GSuZj_esOTJoHRdHvzVFunlcvh4oeJqd/view?usp=drivesdk','_blank')">Science PYQ 3</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1vShtjvwhU1foQLT5-4VBiJ-KOxt3rpy_/view?usp=drivesdk','_blank')">Science PYQ 4</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1qAqUkLQoa3e44LtMnrTIgdKE6KP_bVGx/view?usp=drivesdk','_blank')">Science PYQ 5</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1pNVwGcP2RSq_btyDnpGPOFBKYhrFhz6o/view?usp=drivesdk','_blank')">Science PYQ 6</div>
+    </section>
+
+    <div class="note">More functions will be added soon.</div>
+    <a href="#" class="back-btn" onclick="openPage('pyqs')">← Back to PYQs</a>
+    <footer>Resources will be upgraded very soon | Nav Rise ⚡|</footer>
+  </div>
+
+  <!-- MATHS -->
+  <div id="maths" class="page">
+    <header style="padding:36px 16px 8px;">
+      <h1>Maths PYQs ➕</h1>
+      <p>Here are the 6 Maths PDFs for Class 10.</p>
+    </header>
+
+    <section class="pyq-container">
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1NQiBQraRzSa_bNGNqv4vPNn_Iktaovaw/view?usp=drivesdk','_blank')">Maths PYQ 1</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1rLXcL0KCP63SGgyvJoQM__2vXZLonSW2/view?usp=drivesdk','_blank')">Maths PYQ 2</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1DBmU6TWkzRBc6njNI9pjBWKm-e1y3E7O/view?usp=drivesdk','_blank')">Maths PYQ 3</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1Q9x2cKyzlfnAKepbShmbP0TC2n4IOGFV/view?usp=drivesdk','_blank')">Maths PYQ 4</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/18ue_S2rrgApLQp4N3yzLUWmScqPTSC7q/view?usp=drivesdk','_blank')">Maths PYQ 5</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1ra6LAKI63D6B9jNlxOgFrZABncEM1_Y0/view?usp=drivesdk','_blank')">Maths PYQ 6</div>
+    </section>
+
+    <div class="note">More functions will be added soon.</div>
+    <a href="#" class="back-btn" onclick="openPage('pyqs')">← Back to PYQs</a>
+    <footer>Resources will be upgraded very soon. | Nav Rise ⚡|</footer>
+  </div>
+
+  <!-- SST -->
+  <div id="sst" class="page">
+    <header style="padding:36px 16px 8px;">
+      <h1>Social Science PYQs and sample papers 🌍</h1>
+      <p>Here are the 6 Social Science PDFs for Class 10.</p>
+    </header>
+
+    <section class="pyq-container">
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1GcLhzB9Dr9o5XMGTmWBmOGUH6AlhZgQR/view?usp=drivesdk','_blank')">SST PYQ 1</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1JKtspnJ5UdGluQyIsyByPVEWBU0XFPDW/view?usp=drivesdk','_blank')">SST PYQ 2</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1T7iDVKYX5__5oMZ0tZoinIcVEaSMhnI4/view?usp=drivesdk','_blank')">SST PYQ 3</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1Eo3LaC0qgMkxB61s6dxiIDygaehpD-Qs/view?usp=drivesdk','_blank')">SST PYQ 4</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1zF9roRsbvhTECse6HivWQd2zlXTjsIXj/view?usp=drivesdk','_blank')">SST PYQ 5</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/10Pa6g8Mulg44iGuHeOuIlkngt1eB1V4p/view?usp=drivesdk','_blank')">SST PYQ 6</div>
+    </section>
+
+    <div class="note">More resources will be added soon.</div>
+    <a href="#" class="back-btn" onclick="openPage('pyqs')">← Back to PYQs</a>
+    <footer>More resources will be added very soon</footer>
+  </div>
+
+  <!-- ENGLISH -->
+  <div id="English" class="page">
+    <header style="padding:36px 16px 8px;">
+      <h1>English PYQs 📖</h1>
+      <p>Here are the 6 English PDFs for Class 10.</p>
+    </header>
+
+    <section class="pyq-container">
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1j1NZvwMUA6tXZg8IiVHV5-39WLDSjhoe/view?usp=drivesdk','_blank')">English PYQ 1</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1cVu8rgiJ6ZgcC6_B4TaTtbpWAYIFrkkh/view?usp=drivesdk','_blank')">English PYQ 2</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1IFHL2PJI7tthKJzWGA6SKD59SZ7eWhzM/view?usp=drivesdk','_blank')">English PYQ 3</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/16wmDaIJhfgtKlh0xFKPMJmMNRI2dyKGs/view?usp=drivesdk','_blank')">English PYQ 4</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1QWUf3f8e7fF-feqiwVDNO7CU_it0jP2X/view?usp=drivesdk','_blank')">English PYQ 5</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1T5dQmB1BW7lZTApAbmEjBsyTpSS26npr/view?usp=drivesdk','_blank')">English PYQ 6</div>
+    </section>
+
+    <div class="note">More English resources will be added soon.</div>
+    <a href="#" class="back-btn" onclick="openPage('pyqs')">← Back to PYQs</a>
+    <footer>More resources will be upgraded very soon | Nav Rise ⚡|</footer>
+  </div>
+
+  <!-- ODIA -->
+  <div id="odia" class="page">
+    <header style="padding:36px 16px 8px;">
+      <h1>Odia PYQs 📝</h1>
+      <p>Here are the 7 Odia PDFs for Class 10.</p>
+    </header>
+
+    <section class="pyq-container">
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1cqmvb46uNk4SDDZgK7xuCUj1-IxBrE0S/view?usp=drivesdk','_blank')">Odia PYQ 1</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1koAGsCZ_2Sf7VcJ5nM2n_vkjjNW3w-nt/view?usp=drivesdk','_blank')">Odia PYQ 2</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1KBA2uChjJHosCvcVVPaU5s1l8bUdLWo8/view?usp=drivesdk','_blank')">Odia PYQ 3</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1bNlGG1qD0uATcYVm5_Odwp4c7Cxasho-/view?usp=drivesdk','_blank')">Odia PYQ 4</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1b0wQ908pzUnCqfNQd63nURUu32I3FkAD/view?usp=drivesdk','_blank')">Odia PYQ 5</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/file/d/1CoxFfSLXE3OpHkA_LLN1bqNezXOW7QRM/view?usp=drivesdk','_blank')">Odia PYQ 6</div>
+      <div class="pyq-box" onclick="window.open('https://drive.google.com/drive/u/0/mobile/folders/1CfHgojtqMPQku_y5lz9Xa8o_9oj9T6Xc','_blank')">Odia PYQ 7</div>
+    </section>
+
+    <div class="note">More Odia resources will be added soon.</div>
+    <a href="#" class="back-btn" onclick="openPage('pyqs')">← Back to PYQs</a>
+    <footer> Always upgrading for you. | Nav Rise ⚡|</footer>
+  </div>
+
+<!-- ABOUT AUTHOR -->
+<div id="author" class="page">
+  <header style="padding:36px 16px 8px;">
+    <h1>About the Author ✨</h1>
+  </header>
+
+  <article class="author-card">
+    <div class="greeting">
+<img src="https://i.postimg.cc/FFySzHhX/sample-0-1.jpg" 
+     alt="Logo" 
+     style="width:85px; height:auto; border-radius:85%;" class="author-logo" />
+      <div class="author-info">
+        <h2>Hey 👋🏻 — I'm <strong>Om Sarkar</strong></h2>
+        <div class="meta">Founder of <strong>Nav Rise</strong> · Student of  PM SHRI Jawahar Navodaya Vidyalaya, Khatiguda, Nabarangpur, Odisha</div>
+      </div>
+    </div>
+
+    <p class="highlight">I noticed many seniors had trouble finding previous year questions and sample papers. To fix this, I created this website to give you easy access to curated sample papers and past year questions.</p>
+
+    <p>On this site you'll find:</p>
+    <ul>
+      <li><strong>Previous year question papers</strong> organized by year and subject</li>
+      <li><strong>Sample papers</strong> for quick practice</li>
+      <li>Quick download and print-friendly formats</li>
+    </ul>
+
+    <p class="small-note">I hope you find this helpful — feel free to reach out if you'd like more subjects added or improvements.</p>
+    <div class="signature">THANK YOU<br><span style="font-weight:600">Om</span></div>
+  </article>
+
+  <a href="#" class="back-btn" onclick="openPage('home')">← Back to Home</a>
+  <footer>Created by founder of Nav Rise | Always upgrading for you. | Nav rise⚡|</footer>
+</div>
+
+
+
+  <!-- PK NOTES -->
+<div id="pknotes" class="page">
+  <header style="padding:36px 16px 8px;">
+    <h1>P.K Rapid Revision Notes 📒</h1>
+    <p>Welcome to the P.K Rapid Revision Notes section. Click the link below to open the folder with notes.</p>
+  </header>
+  
+  <a href="https://drive.google.com/drive/u/0/mobile/folders/1CfHgojtqMPQku_y5lz9Xa8o_9oj9T6Xc" 
+     target="_blank" 
+     class="note">
+    Click here to get rapid revision notes prepared by Prasant Kirad
+  </a>
+  
+  <br><br>
+  
+  <a href="#" class="back-btn" onclick="openPage('home')">← Back to home</a>
+</div>
+
+
+  <script>
+    /* navigation */
+    function openPage(pageId) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(p => p.classList.remove('active'));
+      const el = document.getElementById(pageId);
+      if (el) el.classList.add('active');
+
+      // background per page
+      switch(pageId) {
+        case 'class10':
+          document.body.style.background = "linear-gradient(135deg, #e0f7fa, #ffffff)";
+          break;
+        case 'pyqs':
+          document.body.style.background = "linear-gradient(135deg, #fffde7, #e1f5fe)";
+          break;
+        case 'science':
+          document.body.style.background = "linear-gradient(135deg, #e0f7fa, #f3e5f5)";
+          break;
+        case 'maths':
+          document.body.style.background = "linear-gradient(135deg, #fff9c4, #ffe0b2)";
+          break;
+        case 'sst':
+          document.body.style.background = "linear-gradient(135deg, #dcedc8, #c8e6c9)";
+          break;
+        case 'English':
+          document.body.style.background = "linear-gradient(135deg, #fce4ec, #f3e5f5)";
+          break;
+        case 'odia':
+          document.body.style.background = "linear-gradient(135deg, #ffe0b2, #ffccbc)";
+          break;
+        case 'pknotes':
+          document.body.style.background = "linear-gradient(135deg, #e8f5e9, #e3f2fd)";
+          break;
+        default:
+          document.body.style.background = "linear-gradient(135deg, #f5f7fa, #c3cfe2)";
+      }
+    }
+
+    function showSoon(className) {
+      alert(className + ' resources will be uploaded soon!');
+    }
+
+    function comingSoon(name) {
+      alert(name + ' will be uploaded soon!');
+    }
+  </script>
+</body>
+</html>
